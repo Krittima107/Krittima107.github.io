@@ -11,6 +11,30 @@
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* ให้กล่องโครงสร้างหลักคลิกทะลุพื้นที่ว่างไปโดนฟองสบู่ได้ */
+        header,
+        nav,
+        main,
+        footer {
+            position: relative;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* เปิดให้กด/คลิก/คลุมดำข้อความบนการ์ด เมนู ปุ่ม และลิงก์ได้ตามปกติ */
+        .panel,
+        .next-level,
+        .nav-links,
+        .nav-toggle,
+        .site-header h1,
+        .site-header .eyebrow,
+        .site-header .subtitle,
+        a,
+        button {
+            pointer-events: auto;
+        }
+
+
         /* เพิ่ม Smooth Scroll เพื่อให้เลื่อนหน้าเว็บอย่างนุ่มนวลเมื่อคลิกเมนู */
         html {
             scroll-behavior: smooth;
