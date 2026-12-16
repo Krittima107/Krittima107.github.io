@@ -11,6 +11,36 @@
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        /* เพิ่ม Smooth Scroll เพื่อให้เลื่อนหน้าเว็บอย่างนุ่มนวลเมื่อคลิกเมนู */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* เว้นระยะห่างด้านบนเล็กน้อยเวลาเลื่อนมาที่หัวข้อ เพื่อไม่ให้แถบเมนูบัง */
+        section[id],
+        div[id] {
+            scroll-margin-top: 85px;
+        }
+
+        /* เว้นระยะห่างระหว่างแต่ละ Panel ในหน้าเดียว */
+        .section-panel {
+            margin-top: 2.5rem;
+        }
+
+        /* ==========================================
+           PIXEL BUBBLES (ฟองสบู่ Pixel Art สีนีออน)
+           ========================================== */
+        #pixel-bubble-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
         /* ให้กล่องโครงสร้างหลักคลิกทะลุพื้นที่ว่างไปโดนฟองสบู่ได้ */
         header,
         nav,
@@ -32,45 +62,6 @@
         a,
         button {
             pointer-events: auto;
-        }
-
-
-        /* เพิ่ม Smooth Scroll เพื่อให้เลื่อนหน้าเว็บอย่างนุ่มนวลเมื่อคลิกเมนู */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* เว้นระยะห่างด้านบนเล็กน้อยเวลาเลื่อนมาที่หัวข้อ เพื่อไม่ให้แถบเมนูบัง */
-        section[id],
-        div[id] {
-            scroll-margin-top: 85px;
-        }
-
-        /* เว้นระยะห่างระหว่างแต่ละ Panel ในหน้าเดียว */
-        .section-panel {
-            margin-top: 2.5rem;
-        }
-
-        /* ==========================================
-   PIXEL BUBBLES (ฟองสบู่ Pixel Art สีนีออน)
-   ========================================== */
-        #pixel-bubble-layer {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            pointer-events: none;
-            z-index: 1;
-            overflow: hidden;
-        }
-
-        header,
-        nav,
-        main,
-        footer {
-            position: relative;
-            z-index: 2;
         }
 
         /* ตัวฟองสบู่ Pixel Art */
@@ -665,7 +656,6 @@
         }
     </script>
     -->
-
 
     <!-- เลเยอร์สำหรับฟองสบู่พิกเซล -->
     <div id="pixel-bubble-layer"></div>
