@@ -28,7 +28,7 @@
         }
 
         /* ==========================================
-   PIXEL BUBBLES (ฟองสบู่พิกเซลรอบนอกการ์ด)
+   PIXEL BUBBLES (ฟองสบู่ทรงกลมแบบพิกเซล)
    ========================================== */
         #pixel-bubble-layer {
             position: fixed;
@@ -37,13 +37,10 @@
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            /* ให้คลิกทะลุพื้นที่ว่างได้ */
             z-index: 1;
-            /* อยู่เหนือพื้นหลังแคนวาส แต่อยู่หลังการ์ดข้อความ */
             overflow: hidden;
         }
 
-        /* ให้ส่วนเนื้อหาหลักอยู่เหนือฟองสบู่เล็กน้อย เพื่อไม่ให้ฟองบังตัวหนังสือ */
         header,
         nav,
         main,
@@ -52,26 +49,35 @@
             z-index: 2;
         }
 
-        /* ตัวฟองสบู่พิกเซล */
+        /* ตัวฟองสบู่ทรงกลมสไตล์พิกเซล 8-bit */
         .pixel-bubble {
             position: absolute;
-            bottom: -50px;
+            bottom: -60px;
             pointer-events: auto;
-            /* เปิดให้เมาส์ชี้หรือกดโดนฟองได้ */
             cursor: pointer;
             box-sizing: border-box;
-            /* ขอบพิกเซล 2 ชั้น + แสงสะท้อนมุมซ้ายบน */
-            border: 2px solid var(--bubble-color, #00ffcc);
-            background: rgba(255, 255, 255, 0.06);
+            border-radius: 38%;
+            /* โค้งมนขึ้นแต่ยังคงเหลี่ยมมุมแบบพิกเซล */
+            border: 3px solid var(--bubble-color, #00ffcc);
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.03) 65%);
             box-shadow:
-                inset 3px 3px 0px rgba(255, 255, 255, 0.55),
-                0 0 8px var(--bubble-glow, rgba(0, 255, 204, 0.35));
-            animation: floatPixel linear forwards, wobblePixel 2.5s ease-in-out infinite alternate;
-            transition: transform 0.1s;
+                /* เงาขอบพิกเซลด้านนอก */
+                0 -2px 0 0 var(--bubble-color, #00ffcc),
+                0 2px 0 0 var(--bubble-color, #00ffcc),
+                -2px 0 0 0 var(--bubble-color, #00ffcc),
+                2px 0 0 0 var(--bubble-color, #00ffcc),
+                /* จุดแสงสะท้อนพิกเซลด้านในมุมซ้ายบน */
+                inset 4px 4px 0px rgba(255, 255, 255, 0.65),
+                0 0 10px var(--bubble-glow, rgba(0, 255, 204, 0.35));
+            /* ปรับการส่ายให้ช้าและนุ่มนวลขึ้น (4 วินาที) */
+            animation: floatPixel linear forwards, wobblePixel 4s ease-in-out infinite alternate;
+            transition: transform 0.15s steps(2);
         }
 
+        /* เวลาเอาเมาส์ชี้แค่ขยายขึ้นเล็กน้อย (ยังไม่แตกจนกว่าจะคลิก) */
         .pixel-bubble:hover {
-            transform: scale(1.15);
+            transform: scale(1.18);
+            filter: brightness(1.2);
         }
 
         /* อนิเมชันลอยขึ้นด้านบน */
@@ -95,26 +101,25 @@
             }
         }
 
-        /* อนิเมชันส่ายไปมาซ้าย-ขวาเบาๆ */
+        /* อนิเมชันส่ายซ้าย-ขวาช้าๆ */
         @keyframes wobblePixel {
             from {
-                margin-left: -12px;
+                margin-left: -14px;
             }
 
             to {
-                margin-left: 12px;
+                margin-left: 14px;
             }
         }
 
         /* ละอองพิกเซลตอนฟองแตก */
         .pixel-spark {
             position: fixed;
-            width: 5px;
-            height: 5px;
+            width: 6px;
+            height: 6px;
             pointer-events: none;
             z-index: 9999;
-            animation: popSpark 0.45s steps(4) forwards;
-            /* steps(4) ทำให้แตกเป็นจังหวะพิกเซล */
+            animation: popSpark 0.5s steps(4) forwards;
         }
 
         @keyframes popSpark {
@@ -684,12 +689,12 @@
                     spark.style.backgroundColor = color;
                     spark.style.boxShadow = `0 0 4px ${color}`;
 
-                    const distance = 22 + Math.random() * 18;
+                    const distance = 24 + Math.random() * 18;
                     spark.style.setProperty('--tx', `${dx * distance}px`);
                     spark.style.setProperty('--ty', `${dy * distance}px`);
 
                     document.body.appendChild(spark);
-                    setTimeout(() => spark.remove(), 450);
+                    setTimeout(() => spark.remove(), 500);
                 });
 
                 bubble.remove();
@@ -697,18 +702,18 @@
 
             // ฟังก์ชันสุ่มสร้างฟองสบู่ 1 ลูก
             function spawnBubble() {
-                // จำกัดจำนวนฟองสูงสุดบนหน้าจอไม่ให้รกเกินไป (18 ฟอง)
-                if (layer.children.length >= 18) return;
+                // จำกัดจำนวนฟองสูงสุดบนหน้าจอ (16 ฟอง)
+                if (layer.children.length >= 16) return;
 
                 const bubble = document.createElement('div');
                 bubble.className = 'pixel-bubble';
 
-                // สุ่มขนาดพิกเซล (16px - 32px)
-                const size = [16, 20, 24, 28, 32][Math.floor(Math.random() * 5)];
+                // สุ่มขนาดพิกเซล (20px - 36px เพื่อให้เห็นความโค้งแบบพิกเซลชัดขึ้น)
+                const size = [20, 24, 28, 32, 36][Math.floor(Math.random() * 5)];
                 bubble.style.width = size + 'px';
                 bubble.style.height = size + 'px';
 
-                // สุ่มตำแหน่งให้อยู่รอบนอกการ์ด (เน้นขอบซ้าย 2%-22% และขอบขวา 78%-96%)
+                // สุ่มตำแหน่งให้อยู่รอบนอกการ์ด (ขอบซ้าย 2%-22% และขอบขวา 78%-96%)
                 const isLeftSide = Math.random() < 0.5;
                 const posX = isLeftSide
                     ? (2 + Math.random() * 20)   // ฝั่งซ้าย
@@ -720,12 +725,11 @@
                 bubble.style.setProperty('--bubble-color', theme.border);
                 bubble.style.setProperty('--bubble-glow', theme.glow);
 
-                // สุ่มความเร็วในการลอย (7 - 13 วินาที)
-                const duration = 7 + Math.random() * 6;
-                bubble.style.animationDuration = `${duration}s, ${2 + Math.random() * 1.5}s`;
+                // ปรับให้ลอยช้าลง (ใช้เวลา 14 - 22 วินาทีในการลอยจากล่างขึ้นบน)
+                const duration = 14 + Math.random() * 8;
+                bubble.style.animationDuration = `${duration}s, ${3.5 + Math.random() * 2}s`;
 
-                // แตกเมื่อเอาเมาส์ชี้ (mouseenter) หรือกด/แตะ (click / touchstart)
-                bubble.addEventListener('mouseenter', () => popBubble(bubble));
+                // เอา mouseenter ออกแล้ว -> ต้องคลิก (click) หรือแตะบนมือถือ (touchstart) เท่านั้นถึงจะแตก
                 bubble.addEventListener('click', () => popBubble(bubble));
                 bubble.addEventListener('touchstart', (e) => {
                     e.preventDefault();
@@ -740,11 +744,11 @@
                 }, duration * 1000);
             }
 
-            // ปล่อยฟองชุดแรกทันที 6 ฟอง แล้วทยอยปล่อยทุกๆ 0.9 วินาที
-            for (let i = 0; i < 6; i++) {
-                setTimeout(spawnBubble, i * 350);
+            // ปล่อยฟองชุดแรก 5 ฟอง แล้วทยอยปล่อยทุกๆ 1.4 วินาที (เข้ากับจังหวะที่ลอยช้าลง)
+            for (let i = 0; i < 5; i++) {
+                setTimeout(spawnBubble, i * 600);
             }
-            setInterval(spawnBubble, 900);
+            setInterval(spawnBubble, 1400);
         })();
     </script>
 </body>
