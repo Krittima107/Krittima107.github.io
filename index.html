@@ -4,15 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Krittima Tinjan — Start</title>
+    <title>Krittima Tinjan — Portfolio</title>
     <link rel="icon" href="pic/iconee.jpg">
     <link
         href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Chakra+Petch:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* เพิ่ม Smooth Scroll เพื่อให้เลื่อนหน้าเว็บอย่างนุ่มนวลเมื่อคลิกเมนู */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* เว้นระยะห่างด้านบนเล็กน้อยเวลาเลื่อนมาที่หัวข้อ เพื่อไม่ให้แถบเมนูบัง */
+        section[id],
+        div[id] {
+            scroll-margin-top: 85px;
+        }
+
+        /* เว้นระยะห่างระหว่างแต่ละ Panel ในหน้าเดียว */
+        .section-panel {
+            margin-top: 2.5rem;
+        }
+    </style>
 </head>
 
-<body>
+<body id="top">
     <canvas id="bg-canvas"></canvas>
 
     <header class="site-header">
@@ -23,51 +40,53 @@
         <p class="subtitle">นักเดินทางสายเทคโนโลยีสารสนเทศ · มหาวิทยาลัยราชภัฏอุดรธานี</p>
     </header>
 
+    <!-- เมนูนำทางแบบ Anchor Links เลื่อนภายในหน้าเดียว -->
     <nav class="site-nav">
         <button class="nav-toggle" aria-label="เปิดเมนู">MENU</button>
         <div class="nav-links">
-            <a href="index.html">START</a>
-            <a href="player.html">PLAYER</a>
-            <a href="loadout.html">LOADOUT</a>
-            <a href="game-log.html">GAME LOG</a>
-            <a href="level-up.html">LEVEL UP</a>
-            <a href="trophies.html">TROPHIES</a>
-            <a href="contact.html">ADD FRIEND</a>
+            <a href="#top">START</a>
+            <a href="#player">PLAYER</a>
+            <a href="#loadout">LOADOUT</a>
+            <a href="#game-log">GAME LOG</a>
+            <a href="#level-up">LEVEL UP</a>
+            <a href="#trophies">TROPHIES</a>
+            <a href="#contact">ADD FRIEND</a>
         </div>
     </nav>
 
     <main>
+        <!-- STAGE SELECT (สารบัญด่วน) -->
         <div class="panel accent-cyan">
             <h2 class="title"><span class="dot"></span>SELECT YOUR STAGE</h2>
-            <p style="color:var(--text-dim); margin-top:-0.6rem;">เลือกด่านที่อยากสำรวจ —
-                แต่ละหน้าคือข้อมูลอีกด้านของตัวละครนี้</p>
+            <p style="color:var(--text-dim); margin-top:-0.6rem;">เลือกด่านที่อยากสำรวจ หรือเลื่อนลงเพื่อดูข้อมูลทั้งหมด
+            </p>
             <div class="stage-grid" style="margin-top:1.4rem;">
-                <a class="stage-card accent-cyan" href="player.html">
+                <a class="stage-card accent-cyan" href="#player">
                     <span class="num">STAGE 1</span>
                     <h3>PLAYER CARD</h3>
                     <p>ข้อมูลตัวละครและโปรไฟล์</p>
                 </a>
-                <a class="stage-card accent-green" href="loadout.html">
+                <a class="stage-card accent-green" href="#loadout">
                     <span class="num">STAGE 2</span>
                     <h3>LOADOUT</h3>
                     <p>ทักษะและความสามารถติดตัว</p>
                 </a>
-                <a class="stage-card accent-purple" href="game-log.html">
+                <a class="stage-card accent-purple" href="#game-log">
                     <span class="num">STAGE 3</span>
                     <h3>GAME LOG</h3>
                     <p>ผลงานและโปรเจกต์ที่ผ่านมา</p>
                 </a>
-                <a class="stage-card accent-orange" href="level-up.html">
+                <a class="stage-card accent-orange" href="#level-up">
                     <span class="num">STAGE 4</span>
                     <h3>LEVEL UP</h3>
-                    <p>เส้นทางการศึกษา</p>
+                    <p>เส้นทางการศึกษาและประสบการณ์</p>
                 </a>
-                <a class="stage-card accent-pink" href="trophies.html">
+                <a class="stage-card accent-pink" href="#trophies">
                     <span class="num">STAGE 5</span>
                     <h3>TROPHIES</h3>
                     <p>ใบประกาศนียบัตรและความสำเร็จ</p>
                 </a>
-                <a class="stage-card accent-cyan" href="contact.html">
+                <a class="stage-card accent-cyan" href="#contact">
                     <span class="num">STAGE 6</span>
                     <h3>ADD FRIEND</h3>
                     <p>ช่องทางติดต่อและเป้าหมายถัดไป</p>
@@ -75,9 +94,213 @@
             </div>
         </div>
 
+        <!-- ==========================================
+             STAGE 1: PLAYER CARD
+             ========================================== -->
+        <div id="player" class="panel accent-cyan section-panel">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">STAGE 1</div>
+            <h2 class="title"><span class="dot"></span>PLAYER CARD</h2>
+            <div class="card">
+                <div class="avatar-frame">
+                    <img src="pic/Mama.jpeg" alt="Krittima Tinjan">
+                    <div class="class-tag">CLASS: STUDENT</div>
+                </div>
+                <div class="stat-list">
+                    <div class="stat-row"><span class="label">NAME</span><span class="value">นางสาวกฤติมา ทินจันทร์
+                            (ฟ้า)</span></div>
+                    <div class="stat-row"><span class="label">ID</span><span class="value">67040233107</span></div>
+                    <div class="stat-row"><span class="label">TARGET ROLE</span><span class="value">IT Support / Web
+                            Developer</span></div>
+                    <div class="stat-row"><span class="label">GUILD</span><span
+                            class="value">มหาวิทยาลัยราชภัฏอุดรธานี</span></div>
+                    <div class="stat-row"><span class="label">MAJOR</span><span class="value">เทคโนโลยีสารสนเทศ</span>
+                    </div>
+                    <div class="stat-row"><span class="label">HOME</span><span class="value">อุดรธานี</span></div>
+                    <div class="stat-row"><span class="label">DREAM JOB</span><span class="value">Vtuber</span></div>
+                    <div class="stat-row"><span class="label">PHONE</span><span class="value"><a
+                                href="tel:0802954108">080-295-4108</a></span></div>
+                    <div class="stat-row"><span class="label">FACEBOOK</span><span class="value"><a
+                                href="https://web.facebook.com/krittima.tinjan" target="_blank">Krittima
+                                Tinjan</a></span></div>
+                    <div class="stat-row"><span class="label">EMAIL</span><span class="value"><a
+                                href="mailto:inverter186@gmail.com">inverter186@gmail.com</a></span></div>
+                </div>
+            </div>
+            <p class="flavor-text">สนใจด้าน IT Support, Web &amp; Mobile Development, AI และ Software Testing</p>
+        </div>
 
+        <!-- ==========================================
+             STAGE 2: LOADOUT
+             ========================================== -->
+        <div id="loadout" class="panel accent-green section-panel">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">STAGE 2</div>
+            <h2 class="title"><span class="dot"></span>WEAPONS &amp; TOOLS (LOADOUT)</h2>
+            <ul class="inventory">
+                <li>HTML / CSS</li>
+                <li>JAVASCRIPT</li>
+                <li>PHP</li>
+                <li>PYTHON</li>
+                <li>SQL</li>
+                <li>FLUTTER</li>
+                <li>GIT &amp; GITHUB</li>
+                <li>MS OFFICE</li>
+                <li>FIGMA</li>
+            </ul>
 
-        <!-- กล่องมินิเกม Neon Pac-Mini -->
+            <div style="margin-top:1.8rem;">
+                <div class="skill-bar">
+                    <div class="skill-label"><span>HTML / CSS</span><span>80%</span></div>
+                    <div class="track">
+                        <div class="fill" data-fill="80"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-label"><span>Python</span><span>70%</span></div>
+                    <div class="track">
+                        <div class="fill" data-fill="70"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-label"><span>SQL</span><span>60%</span></div>
+                    <div class="track">
+                        <div class="fill" data-fill="60"></div>
+                    </div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-label"><span>JavaScript</span><span>50%</span></div>
+                    <div class="track">
+                        <div class="fill" data-fill="50"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="passives">
+                <h3>PASSIVE SKILLS</h3>
+                <ul>
+                    <li>เรียนรู้เร็ว (Fast Learner)</li>
+                    <li>การแก้ปัญหาเฉพาะหน้า (Problem Solving)</li>
+                    <li>การสื่อสารและการทำงานเป็นทีม</li>
+                </ul>
+            </div>
+
+            <div class="passives">
+                <h3>LANGUAGES &amp; TYPING</h3>
+                <ul>
+                    <li><strong>ภาษาไทย:</strong> ภาษาแม่ (พิมพ์ดีด 30 คำ/นาที)</li>
+                    <li><strong>ภาษาอังกฤษ:</strong> อ่าน–เขียน ดี / พูด พอใช้ (พิมพ์ดีด 25 คำ/นาที)</li>
+                    <li><strong>ภาษาญี่ปุ่น:</strong> พูด–อ่าน–เขียน พอใช้</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             STAGE 3: GAME LOG
+             ========================================== -->
+        <div id="game-log" class="panel accent-purple section-panel">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">STAGE 3</div>
+            <h2 class="title"><span class="dot"></span>GAME LOG (PROJECTS)</h2>
+
+            <div class="quest">
+                <span class="status">CLEARED</span>
+                <h3>การออกแบบงาน Figma</h3>
+                <p><a href="https://www.figma.com/proto/LFGQIvZKt1IdQkpcy7uFz7/Project107?node-id=604-25&starting-point-node-id=604%3A25&t=LbxgDcxfliWIcaNk-1"
+                        target="_blank">🔗 เปิดดูผลงานใน Figma</a></p>
+            </div>
+
+            <div class="quest">
+                <span class="status">CO-OP</span>
+                <h3>เว็บไซต์เมนูคาเฟ่ (ทำกับเพื่อน)</h3>
+                <p><a href="https://hosting.udru.ac.th/~it67040233107/Cafe_Project/index1.php" target="_blank">🔗
+                        เปิดดูเว็บไซต์</a></p>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             STAGE 4: LEVEL UP & WORK EXPERIENCE
+             ========================================== -->
+        <div id="level-up" class="panel accent-orange section-panel">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">STAGE 4</div>
+            <h2 class="title"><span class="dot"></span>LEVEL UP HISTORY</h2>
+            <div class="levels">
+                <div class="level-step">
+                    <div class="lvl">LV. 1 · 2012–2018</div>
+                    <p><strong>ประถมศึกษา</strong> — โรงเรียนบ้านปากดงส่งเสริมธรรม (GPA 2.73)</p>
+                </div>
+                <div class="level-step">
+                    <div class="lvl">LV. 2 · 2018–2024</div>
+                    <p><strong>มัธยมศึกษา</strong> — โรงเรียนอุดรพิชัยรักษ์พิทยา สายศิลป์–ภาษาญี่ปุ่น (GPA 2.93)</p>
+                </div>
+                <div class="level-step">
+                    <div class="lvl">LV. 3 — CURRENT</div>
+                    <p><strong>อุดมศึกษา</strong> — คณะวิทยาศาสตร์ สาขาเทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏอุดรธานี
+                        (2567–ปัจจุบัน)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel accent-cyan section-panel">
+            <h2 class="title"><span class="dot"></span>WORK EXPERIENCE</h2>
+            <div class="levels">
+                <div class="level-step">
+                    <div class="lvl">APR – MAY 2026</div>
+                    <p><strong>Stock Clerk / Hardlines — Lotus's Bang Phli</strong><br>
+                        ตรวจนับและจัดเรียงสต็อกสินค้าแผนก Hardlines พร้อมให้บริการข้อมูลและอำนวยความสะดวกแก่ลูกค้า</p>
+                </div>
+                <div class="level-step">
+                    <div class="lvl">APR 2024</div>
+                    <p><strong>Service Staff — Hidden Cafe' Udonthani</strong><br>
+                        ต้อนรับลูกค้า รับออเดอร์ จัดเตรียมและเสิร์ฟอาหาร–เครื่องดื่ม รวมถึงดูแลความเรียบร้อยภายในร้าน
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             STAGE 5: TROPHIES
+             ========================================== -->
+        <div id="trophies" class="panel accent-pink section-panel">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">STAGE 5</div>
+            <h2 class="title"><span class="dot"></span>TROPHY ROOM</h2>
+            <div class="trophies">
+                <a href="pic/cert2.png" target="_blank" class="trophy"><img src="pic/cert2.png" alt="Certificate 1"></a>
+                <a href="pic/cert3.png" target="_blank" class="trophy"><img src="pic/cert3.png" alt="Certificate 2"></a>
+                <a href="pic/cert4.png" target="_blank" class="trophy"><img src="pic/cert4.png" alt="Certificate 3"></a>
+                <a href="pic/cert5.png" target="_blank" class="trophy"><img src="pic/cert5.png" alt="Certificate 4"></a>
+            </div>
+            <p class="trophy-note">(คลิกที่ภาพเพื่อดูขนาดเต็ม)</p>
+        </div>
+
+        <!-- ==========================================
+             STAGE 6: ADD FRIEND (CONTACT)
+             ========================================== -->
+        <div id="contact" class="panel missive accent-cyan section-panel">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">STAGE 6</div>
+            <h2 class="title"><span class="dot"></span>ADD FRIEND</h2>
+            <ul>
+                <li><span class="seal"></span>Phone: <a href="tel:0802954108">080-295-4108</a></li>
+                <li><span class="seal"></span>Email: <a href="mailto:inverter186@gmail.com">inverter186@gmail.com</a>
+                </li>
+                <li><span class="seal"></span>GitHub: <a href="https://github.com/Krittima107"
+                        target="_blank">github.com/Krittima107</a></li>
+                <li><span class="seal"></span>Facebook: <a href="https://web.facebook.com/krittima.tinjan"
+                        target="_blank">Krittima Tinjan</a></li>
+                <li><span class="seal"></span>Location: อ.เมือง จ.อุดรธานี (พร้อมปฏิบัติงานใน จ.อุดรธานี)</li>
+                <li><span class="seal"></span>Resume: <a href="Resume_Krittima_Tinjan.pdf" target="_blank">📄
+                        ดาวน์โหลดเรซูเม่ (PDF)</a></li>
+            </ul>
+        </div>
+
+        <div class="next-level" style="margin-top: 2rem;">
+            <span class="eyebrow">NEXT LEVEL</span>
+            มีเป้าหมายในอนาคตที่จะเป็นนักพัฒนาเว็บไซต์และคอนเทนต์ครีเอเตอร์ (Vtuber)
+            ที่ใช้เทคโนโลยี AI และกราฟิกขั้นสูงเพื่อสร้างสรรค์ผลงานที่สร้างแรงบันดาลใจให้กับผู้อื่น
+        </div>
+
+        <!-- ==========================================
+             [HIDDEN] กล่องมินิเกม Neon Pac-Mini
+             (เก็บโค้ดไว้ หากต้องการเปิดใช้งานให้ลบแท็กคอมเมนต์ HTML และ JS ออก)
+             ========================================== -->
+        <!--
         <div class="panel accent-pink" style="margin-top: 2rem; text-align: center;">
             <h2 class="title"><span class="dot"></span>MINI ARCADE: NEON PAC</h2>
 
@@ -88,29 +311,29 @@
 
             <canvas id="pacman-canvas" width="380" height="220"></canvas>
 
-            <!-- ปุ่มควบคุมสำหรับหน้าจอมือถือ หรือใช้เมาส์คลิก -->
-            <!-- ปุ่มควบคุมสำหรับหน้าจอมือถือ หรือใช้เมาส์คลิก -->
             <div class="pac-controls">
                 <button type="button" onclick="movePac(0, -1)">▲</button>
                 <div>
                     <button type="button" onclick="movePac(-1, 0)">◀</button>
-
-                    <!-- เพิ่ม id ให้ปุ่มเพื่อใช้สลับการแสดงผล -->
                     <button type="button" onclick="startPacGame()" id="pac-btn-start" class="start-btn">START</button>
                     <button type="button" onclick="resetPacGame()" id="pac-btn-reset" class="reset-btn"
                         style="display: none;">RESET</button>
-
                     <button type="button" onclick="movePac(1, 0)">▶</button>
                 </div>
                 <button type="button" onclick="movePac(0, 1)">▼</button>
             </div>
         </div>
+        -->
     </main>
 
     <footer class="site-footer">© 2026 KRITTIMA TINJAN · GITHUB PAGES</footer>
 
     <script src="js/main.js"></script>
 
+    <!-- ==========================================
+         [HIDDEN] สคริปต์มินิเกม Neon Pac-Mini
+         ========================================== -->
+    <!--
     <script>
         const pacCanvas = document.getElementById('pacman-canvas');
         if (pacCanvas) {
@@ -118,7 +341,6 @@
             const scoreEl = document.getElementById('pac-score');
             const statusEl = document.getElementById('pac-status');
 
-            // ดึงปุ่มมาเตรียมไว้สำหรับสั่งซ่อน/แสดง
             const btnStart = document.getElementById('pac-btn-start');
             const btnReset = document.getElementById('pac-btn-reset');
 
@@ -153,7 +375,6 @@
                 statusEl.innerText = "กด START เพื่อเริ่มเกม!";
                 statusEl.style.color = "#00ffcc";
 
-                // โชว์ปุ่ม START ซ่อนปุ่ม RESET
                 if (btnStart) btnStart.style.display = 'inline-block';
                 if (btnReset) btnReset.style.display = 'none';
 
@@ -175,7 +396,6 @@
                 statusEl.innerText = "ลุยเลย! ใช้ ⬆️⬇️⬅️➡️ เดิน";
                 statusEl.style.color = "#ffffff";
 
-                // ซ่อนปุ่ม START โชว์ปุ่ม RESET ทันทีที่เริ่มเล่น
                 if (btnStart) btnStart.style.display = 'none';
                 if (btnReset) btnReset.style.display = 'inline-block';
 
@@ -317,6 +537,7 @@
             initPacGame();
         }
     </script>
+    -->
 
 </body>
 
