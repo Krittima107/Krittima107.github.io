@@ -46,9 +46,9 @@
         });
     }
 
-    /* ---------- reveal panels as they scroll into view ---------- */
+    /* ---------- reveal panels every time they scroll into view ---------- */
     function setupReveal() {
-        var targets = document.querySelectorAll(".panel, .stage-card, .quest, .trophy");
+        var targets = document.querySelectorAll(".panel, .stage-card, .quest, .trophy, .next-level");
         targets.forEach(function (el) { el.classList.add("reveal"); });
 
         if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -59,10 +59,11 @@
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("in-view");
-                    observer.unobserve(entry.target);
+                } else {
+                    entry.target.classList.remove("in-view");
                 }
             });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.08 });
         targets.forEach(function (el) { observer.observe(el); });
     }
 
@@ -97,11 +98,12 @@
         })();
     }
 
-    /* ---------- animate skill bars once visible ---------- */
+    /* ---------- animate skill bars every time visible ---------- */
     function setupSkillBars() {
         var bars = document.querySelectorAll(".skill-bar .fill");
         if (!bars.length) return;
         var run = function (el) { el.style.width = el.getAttribute("data-fill") + "%"; };
+        var reset = function (el) { el.style.width = "0%"; };
         if (reduceMotion || !("IntersectionObserver" in window)) {
             bars.forEach(run);
             return;
@@ -110,10 +112,11 @@
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {
                     run(entry.target);
-                    observer.unobserve(entry.target);
+                } else {
+                    reset(entry.target);
                 }
             });
-        }, { threshold: 0.4 });
+        }, { threshold: 0.25 });
         bars.forEach(function (b) { observer.observe(b); });
     }
 
@@ -144,7 +147,7 @@
         window.addEventListener("resize", resize);
         resize();
 
-        var count = Math.min(70, Math.floor((W * H) / 22000));
+        var count = Math.min(55, Math.floor((W * H) / 25000));
         for (var i = 0; i < count; i++) {
             particles.push({
                 x: Math.random() * W,
@@ -167,8 +170,6 @@
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                 ctx.fillStyle = p.color;
                 ctx.globalAlpha = p.a;
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = p.color;
                 ctx.fill();
             });
             ctx.globalAlpha = 1;
@@ -176,7 +177,5 @@
         }
         requestAnimationFrame(tick);
     }
-
-
 
 })();
