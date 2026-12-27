@@ -141,6 +141,60 @@
                 opacity: 0;
             }
         }
+
+        /* ==========================================
+   INTRO CARD (กล่องเกริ่นนำสั้นๆ ไม่รกบนมือถือ)
+   ========================================== */
+        .intro-card {
+            text-align: center;
+            padding: 1.8rem 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .intro-text {
+            max-width: 680px;
+            margin: 0.6rem auto 1.4rem;
+            line-height: 1.7;
+            color: #e2e8f0;
+            font-size: 1rem;
+        }
+
+        .intro-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .intro-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .intro-btn-primary {
+            background: rgba(0, 255, 255, 0.15);
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
+        }
+
+        .intro-btn-secondary {
+            background: rgba(255, 42, 133, 0.15);
+            border: 2px solid #ff2a85;
+            color: #ff70a6;
+            box-shadow: 0 0 10px rgba(255, 42, 133, 0.25);
+        }
+
+        .intro-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
     </style>
 </head>
 
@@ -170,6 +224,26 @@
     </nav>
 
     <main>
+        <!-- ==========================================
+                     INTRO CARD: กล่องเกริ่นนำก่อนเข้าข้อมูลส่วนตัว
+                     ========================================== -->
+        <div class="panel accent-cyan intro-card">
+            <div class="eyebrow" style="margin-bottom: 0.4rem;">PRESS START · HELLO WORLD</div>
+            <p class="intro-text">
+                สวัสดีค่ะ! ยินดีต้อนรับสู่พอร์ตโฟลิโอของ <strong>ฟ้า (กฤติมา ทินจันทร์)</strong>
+                นักศึกษาสาขาเทคโนโลยีสารสนเทศ มรภ.อุดรธานี ที่สนใจด้าน IT Support,
+                การพัฒนาเว็บไซต์และแอปพลิเคชันมือถือ
+                เรียนรู้ไว แก้ปัญหาเฉพาะหน้าได้ และพร้อมนำทักษะมาประยุกต์ใช้ในการทำงานจริงค่ะ
+            </p>
+            <div class="intro-actions">
+                <a href="Resume_Krittima_Tinjan.pdf" target="_blank" class="intro-btn intro-btn-primary">
+                    📄 ดาวน์โหลดเรซูเม่ (PDF)
+                </a>
+                <a href="#contact" class="intro-btn intro-btn-secondary">
+                    💬 ติดต่อฉัน
+                </a>
+            </div>
+        </div>
 
         <!-- ==========================================
              STAGE 1: PLAYER CARD
@@ -193,7 +267,8 @@
                     <div class="stat-row"><span class="label">MAJOR</span><span class="value">เทคโนโลยีสารสนเทศ</span>
                     </div>
                     <div class="stat-row"><span class="label">HOME</span><span class="value">อุดรธานี</span></div>
-                    <div class="stat-row"><span class="label">DREAM JOB</span><span class="value">Vtuber</span></div>
+                    <div class="stat-row"><span class="label">DREAM JOB</span><span class="value">Vtuber</span>
+                    </div>
                     <div class="stat-row"><span class="label">PHONE</span><span class="value"><a
                                 href="tel:0802954108">080-295-4108</a></span></div>
                     <div class="stat-row"><span class="label">FACEBOOK</span><span class="value"><a
@@ -321,12 +396,14 @@
                 <div class="level-step">
                     <div class="lvl">APR – MAY 2026</div>
                     <p><strong>Stock Clerk / Hardlines — Lotus's Bang Phli</strong><br>
-                        ตรวจนับและจัดเรียงสต็อกสินค้าแผนก Hardlines พร้อมให้บริการข้อมูลและอำนวยความสะดวกแก่ลูกค้า</p>
+                        ตรวจนับและจัดเรียงสต็อกสินค้าแผนก Hardlines พร้อมให้บริการข้อมูลและอำนวยความสะดวกแก่ลูกค้า
+                    </p>
                 </div>
                 <div class="level-step">
                     <div class="lvl">APR 2024</div>
                     <p><strong>Service Staff — Hidden Cafe' Udonthani</strong><br>
-                        ต้อนรับลูกค้า รับออเดอร์ จัดเตรียมและเสิร์ฟอาหาร–เครื่องดื่ม รวมถึงดูแลความเรียบร้อยภายในร้าน
+                        ต้อนรับลูกค้า รับออเดอร์ จัดเตรียมและเสิร์ฟอาหาร–เครื่องดื่ม
+                        รวมถึงดูแลความเรียบร้อยภายในร้าน
                     </p>
                 </div>
             </div>
