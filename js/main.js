@@ -179,3 +179,48 @@
     }
 
 })();
+
+
+/* ---------- highlight nav link on scroll (Scrollspy แบบแม่นยำ) ---------- */
+(function () {
+    function setupScrollspy() {
+        const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+        const sections = ['player', 'loadout', 'game-log', 'level-up', 'trophies', 'contact']
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        if (!navLinks.length || !sections.length) return;
+
+        function setActive(href) {
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === href) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        function updateActiveNav() {
+            const triggerY = 180; // ระยะจากขอบบนหน้าจอลงมา 180px
+            let currentId = 'top';
+
+            for (let i = 0; i < sections.length; i++) {
+                const rect = sections[i].getBoundingClientRect();
+                if (rect.top <= triggerY) {
+                    currentId = sections[i].id;
+                }
+            }
+            setActive('#' + currentId);
+        }
+
+        window.addEventListener('scroll', updateActiveNav, { passive: true });
+        updateActiveNav();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupScrollspy);
+    } else {
+        setupScrollspy();
+    }
+})();
