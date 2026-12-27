@@ -143,57 +143,102 @@
         }
 
         /* ==========================================
-   INTRO CARD (กล่องเกริ่นนำสั้นๆ ไม่รกบนมือถือ)
+   WELCOME SIGN (ป้ายยินดีต้อนรับสไตล์ Arcade)
    ========================================== */
-        .intro-card {
+        .welcome-sign {
             text-align: center;
-            padding: 1.8rem 1.5rem;
+            padding: 2.2rem 1.8rem 2rem;
             margin-top: 1.5rem;
+            background: linear-gradient(180deg, rgba(16, 22, 42, 0.92) 0%, rgba(10, 14, 28, 0.96) 100%);
+            position: relative;
         }
 
-        .intro-text {
-            max-width: 680px;
-            margin: 0.6rem auto 1.4rem;
-            line-height: 1.7;
-            color: #e2e8f0;
+        .welcome-badge {
+            display: inline-block;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.62rem;
+            color: #00ff88;
+            border: 1px solid rgba(0, 255, 136, 0.5);
+            background: rgba(0, 255, 136, 0.1);
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            margin-bottom: 1.1rem;
+        }
+
+        .welcome-heading {
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.15rem, 3.5vw, 1.7rem);
+            color: #ffffff;
+            text-shadow:
+                0 0 8px rgba(0, 255, 255, 0.8),
+                0 0 18px rgba(0, 255, 255, 0.45);
+            margin: 0 0 1rem;
+            letter-spacing: 1.5px;
+        }
+
+        .welcome-divider {
+            width: 75%;
+            max-width: 320px;
+            height: 1px;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.6), transparent);
+        }
+
+        .welcome-text {
+            max-width: 620px;
+            margin: 0 auto 1.6rem;
+            line-height: 1.8;
+            color: #d8e2ef;
             font-size: 1rem;
         }
 
-        .intro-actions {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
+        .welcome-text strong {
+            color: #00ffff;
         }
 
-        .intro-btn {
+        .welcome-start-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.25rem;
-            border-radius: 6px;
-            font-weight: 600;
+            gap: 0.55rem;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.72rem;
+            color: #0a0e1c;
+            background: #00ffff;
+            border: 2px solid #00ffff;
+            padding: 0.75rem 1.4rem;
+            border-radius: 4px;
             text-decoration: none;
+            box-shadow: 0 0 14px rgba(0, 255, 255, 0.45);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .intro-btn-primary {
-            background: rgba(0, 255, 255, 0.15);
-            border: 2px solid #00ffff;
-            color: #00ffff;
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.25);
-        }
-
-        .intro-btn-secondary {
-            background: rgba(255, 42, 133, 0.15);
-            border: 2px solid #ff2a85;
-            color: #ff70a6;
-            box-shadow: 0 0 10px rgba(255, 42, 133, 0.25);
-        }
-
-        .intro-btn:hover {
+        .welcome-start-btn:hover {
             transform: translateY(-2px);
-            filter: brightness(1.2);
+            box-shadow: 0 0 22px rgba(0, 255, 255, 0.8);
+        }
+
+        .blink-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #00ff88;
+            border-radius: 50%;
+            margin-right: 6px;
+            box-shadow: 0 0 6px #00ff88;
+            animation: pulseDot 1.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
         }
     </style>
 </head>
@@ -225,24 +270,23 @@
 
     <main>
         <!-- ==========================================
-                     INTRO CARD: กล่องเกริ่นนำก่อนเข้าข้อมูลส่วนตัว
+                     WELCOME SIGN: ป้ายยินดีต้อนรับก่อนเข้าข้อมูลส่วนตัว
                      ========================================== -->
-        <div class="panel accent-cyan intro-card">
-            <div class="eyebrow" style="margin-bottom: 0.4rem;">PRESS START · HELLO WORLD</div>
-            <p class="intro-text">
-                สวัสดีค่ะ! ยินดีต้อนรับสู่พอร์ตโฟลิโอของ <strong>ฟ้า (กฤติมา ทินจันทร์)</strong>
-                นักศึกษาสาขาเทคโนโลยีสารสนเทศ มรภ.อุดรธานี ที่สนใจด้าน IT Support,
-                การพัฒนาเว็บไซต์และแอปพลิเคชันมือถือ
-                เรียนรู้ไว แก้ปัญหาเฉพาะหน้าได้ และพร้อมนำทักษะมาประยุกต์ใช้ในการทำงานจริงค่ะ
-            </p>
-            <div class="intro-actions">
-                <a href="Resume_Krittima_Tinjan.pdf" target="_blank" class="intro-btn intro-btn-primary">
-                    📄 ดาวน์โหลดเรซูเม่ (PDF)
-                </a>
-                <a href="#contact" class="intro-btn intro-btn-secondary">
-                    💬 ติดต่อฉัน
-                </a>
+        <div class="panel accent-cyan welcome-sign">
+            <div class="welcome-badge">
+                <span class="blink-dot"></span>PLAYER 1 · READY
             </div>
+            <h2 class="welcome-heading">WELCOME TO MY WORLD</h2>
+            <div class="welcome-divider"></div>
+            <p class="welcome-text">
+                สวัสดีค่ะ ยินดีต้อนรับสู่พอร์ตโฟลิโอของ <strong>ฟ้า (กฤติมา ทินจันทร์)</strong>
+                นักศึกษาสาขาเทคโนโลยีสารสนเทศ มรภ.อุดรธานี ที่ชื่นชอบเทคโนโลยี และ
+                การออกแบบพัฒนาเว็บไซต์หรือแอปพลิเคชันมือถือ
+                ที่สนใจด้าน การทำYoutube, Vtuber และ AI เพื่อสร้างสรรค์ผลงานที่สร้างแรงบันดาลใจให้กับผู้อื่น
+            </p>
+            <a href="#player" class="welcome-start-btn">
+                ▶ START EXPLORING
+            </a>
         </div>
 
         <!-- ==========================================
@@ -278,7 +322,8 @@
                                 href="mailto:inverter186@gmail.com">inverter186@gmail.com</a></span></div>
                 </div>
             </div>
-            <p class="flavor-text">สนใจด้าน IT Support, Web &amp; Mobile Development, AI และ Software Testing</p>
+            <p class="flavor-text">สนใจด้าน การทำYoutube, Vtuber และ AI
+                เพื่อสร้างสรรค์ผลงานที่สร้างแรงบันดาลใจให้กับผู้อื่น</p>
         </div>
 
         <!-- ==========================================
