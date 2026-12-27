@@ -259,6 +259,59 @@
             color: #ff4fd1;
             text-shadow: 0 0 12px rgba(255, 79, 209, 0.7);
         }
+
+        /* ==========================================
+   ACTIVE NAV HIGHLIGHT (ไฮไลต์เมนูตามการ์ดที่กำลังดู)
+   ========================================== */
+        .nav-links a {
+            position: relative;
+            transition: color 0.2s ease, text-shadow 0.2s ease;
+        }
+
+        /* ขีดเส้นใต้เรืองแสงเวลาอยู่หน้านั้น */
+        .nav-links a.active::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2px;
+            background: currentColor;
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        /* แยกสีเมนูตามสีขอบของการ์ดแต่ละ STAGE */
+        .nav-links a[href="#top"].active,
+        .nav-links a[href="#player"].active,
+        .nav-links a[href="#contact"].active {
+            color: #00ffff;
+            /* ฟ้า Cyan */
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.75);
+        }
+
+        .nav-links a[href="#loadout"].active {
+            color: #00ff88;
+            /* เขียว Neon */
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.75);
+        }
+
+        .nav-links a[href="#game-log"].active {
+            color: #c86bff;
+            /* ม่วง Neon */
+            text-shadow: 0 0 8px rgba(200, 107, 255, 0.75);
+        }
+
+        .nav-links a[href="#level-up"].active {
+            color: #ffb043;
+            /* ส้ม Neon */
+            text-shadow: 0 0 8px rgba(255, 176, 67, 0.75);
+        }
+
+        .nav-links a[href="#trophies"].active {
+            color: #ff4fd1;
+            /* ชมพู Neon */
+            text-shadow: 0 0 8px rgba(255, 79, 209, 0.75);
+        }
     </style>
 </head>
 
